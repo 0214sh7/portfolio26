@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Skills from '../components/Skills.astro'
+import Projects from '../components/Projects.astro'
+import Experience from '../components/Experience.astro'
+import Certifications from '../components/Certifications.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+// サンプルデータ（後で自分の情報に置き換えてください）
+const profile = {
+  name: 'Your Name',
+  tagline: 'Web Developer',
+  description: 'パッションを持ってWebアプリケーションを開発しています。',
+}
+
+const aboutContent = `
+こんにちは！私はWeb開発者です。
+フロントエンドからバックエンドまで幅広い技術に興味を持ち、
+ユーザー体験を重視したアプリケーション開発を心がけています。
+新しい技術を学ぶことが好きで、常に成長を続けています。
+`
+
+const skills = [
+  { name: 'TypeScript', level: 90, category: 'Frontend' },
+  { name: 'React', level: 85, category: 'Frontend' },
+  { name: 'Astro', level: 80, category: 'Frontend' },
+  { name: 'Tailwind CSS', level: 85, category: 'Frontend' },
+  { name: 'Node.js', level: 75, category: 'Backend' },
+  { name: 'Python', level: 70, category: 'Backend' },
+  { name: 'PostgreSQL', level: 65, category: 'Backend' },
+  { name: 'Docker', level: 60, category: 'DevOps' },
+  { name: 'Git', level: 85, category: 'DevOps' },
+]
+
+const projects = [
+  {
+    title: 'Project One',
+    description: 'モダンなWebアプリケーションのサンプルプロジェクト。',
+    tags: ['React', 'TypeScript', 'Tailwind'],
+    link: '#',
+    github: '#',
+  },
+  {
+    title: 'Project Two',
+    description: 'APIを活用したデータ可視化ツール。',
+    tags: ['Next.js', 'Chart.js', 'REST API'],
+    link: '#',
+    github: '#',
+  },
+  {
+    title: 'Project Three',
+    description: 'モバイルファーストのEコマースサイト。',
+    tags: ['Astro', 'Stripe', 'Vercel'],
+    github: '#',
+  },
+]
+
+const experiences = [
+  {
+    title: 'Senior Developer',
+    company: 'Tech Company',
+    period: '2022 - Present',
+    description: 'フロントエンドチームをリードし、パフォーマンス改善に貢献。',
+  },
+  {
+    title: 'Web Developer',
+    company: 'Startup Inc.',
+    period: '2020 - 2022',
+    description: 'React/TypeScriptを使用したSPA開発を担当。',
+  },
+  {
+    title: 'Junior Developer',
+    company: 'Agency Co.',
+    period: '2018 - 2020',
+    description: 'クライアント向けWebサイトの制作・保守を担当。',
+  },
+]
+
+const certifications = [
+  {
+    name: 'AWS Solutions Architect',
+    issuer: 'Amazon Web Services',
+    date: '2023',
+  },
+  {
+    name: '基本情報技術者試験',
+    issuer: 'IPA',
+    date: '2021',
+  },
+  {
+    name: 'TOEIC 800点',
+    issuer: 'IIBC',
+    date: '2020',
+  },
+]
+
+const blogPosts = [
+  // 将来的にブログ記事を追加
+]
+
+const contact = {
+  email: 'hello@example.com',
+  socials: [
+    { name: 'GitHub', url: 'https://github.com', icon: 'github' },
+    { name: 'Twitter', url: 'https://twitter.com', icon: 'twitter' },
+    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
+  ],
+}
+---
+
+<Layout title={`${profile.name} - Portfolio`}>
+  <Header />
+  <main>
+    <Hero
+      name={profile.name}
+      tagline={profile.tagline}
+      description={profile.description}
+    />
+    <About content={aboutContent} />
+    <Skills skills={skills} />
+    <Projects projects={projects} />
+    <Experience experiences={experiences} />
+    <Certifications certifications={certifications} />
+    <Blog posts={blogPosts} />
+    <Contact email={contact.email} socials={contact.socials} />
+  </main>
+  <Footer />
+</Layout>
