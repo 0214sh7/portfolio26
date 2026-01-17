@@ -2,114 +2,91 @@
 import Layout from '../layouts/Layout.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
-import About from '../components/About.astro'
-import Skills from '../components/Skills.astro'
-import Projects from '../components/Projects.astro'
-import Experience from '../components/Experience.astro'
-import Certifications from '../components/Certifications.astro'
 import Blog from '../components/Blog.astro'
 import Contact from '../components/Contact.astro'
 import Footer from '../components/Footer.astro'
 
-// サンプルデータ（後で自分の情報に置き換えてください）
 const profile = {
-  name: 'Your Name',
-  tagline: 'Web Developer',
-  description: 'パッションを持ってWebアプリケーションを開発しています。',
+  name: '0214sh7',
+  tagline: 'Competitive Programmer',
+  description: '競技プログラミングをやっています。今はバックエンドエンジニアとして働いています。',
 }
 
-const aboutContent = `
-こんにちは！私はWeb開発者です。
-フロントエンドからバックエンドまで幅広い技術に興味を持ち、
-ユーザー体験を重視したアプリケーション開発を心がけています。
-新しい技術を学ぶことが好きで、常に成長を続けています。
-`
+const skills = {
+  'Languages': ['C++ (10年)', 'Python', 'Go', 'TypeScript'],
+  'Database': ['MySQL', 'MongoDB'],
+  'Tools': ['Git', 'GitHub', 'GitLab', 'AWS', 'LaTeX', 'Markdown'],
+  'AI': ['Cursor', 'Claude Code'],
+}
 
-const skills = [
-  { name: 'TypeScript', level: 90, category: 'Frontend' },
-  { name: 'React', level: 85, category: 'Frontend' },
-  { name: 'Astro', level: 80, category: 'Frontend' },
-  { name: 'Tailwind CSS', level: 85, category: 'Frontend' },
-  { name: 'Node.js', level: 75, category: 'Backend' },
-  { name: 'Python', level: 70, category: 'Backend' },
-  { name: 'PostgreSQL', level: 65, category: 'Backend' },
-  { name: 'Docker', level: 60, category: 'DevOps' },
-  { name: 'Git', level: 85, category: 'DevOps' },
-]
-
-const projects = [
-  {
-    title: 'Project One',
-    description: 'モダンなWebアプリケーションのサンプルプロジェクト。',
-    tags: ['React', 'TypeScript', 'Tailwind'],
-    link: '#',
-    github: '#',
-  },
-  {
-    title: 'Project Two',
-    description: 'APIを活用したデータ可視化ツール。',
-    tags: ['Next.js', 'Chart.js', 'REST API'],
-    link: '#',
-    github: '#',
-  },
-  {
-    title: 'Project Three',
-    description: 'モバイルファーストのEコマースサイト。',
-    tags: ['Astro', 'Stripe', 'Vercel'],
-    github: '#',
-  },
-]
-
-const experiences = [
-  {
-    title: 'Senior Developer',
-    company: 'Tech Company',
-    period: '2022 - Present',
-    description: 'フロントエンドチームをリードし、パフォーマンス改善に貢献。',
-  },
-  {
-    title: 'Web Developer',
-    company: 'Startup Inc.',
-    period: '2020 - 2022',
-    description: 'React/TypeScriptを使用したSPA開発を担当。',
-  },
-  {
-    title: 'Junior Developer',
-    company: 'Agency Co.',
-    period: '2018 - 2020',
-    description: 'クライアント向けWebサイトの制作・保守を担当。',
-  },
-]
-
-const certifications = [
-  {
-    name: 'AWS Solutions Architect',
-    issuer: 'Amazon Web Services',
-    date: '2023',
-  },
-  {
-    name: '基本情報技術者試験',
-    issuer: 'IPA',
-    date: '2021',
-  },
-  {
-    name: 'TOEIC 800点',
-    issuer: 'IIBC',
-    date: '2020',
-  },
+const timeline = [
+  { year: '2025', items: [
+    { type: 'work', title: '現職 入社', detail: 'バックエンドエンジニアとしてプロダクト開発' },
+    { type: 'education', title: '東京科学大学大学院 修了', detail: '理学院数学コース 修士(理学)' },
+  ]},
+  { year: '2024', items: [
+    { type: 'achievement', title: 'ICPC 2024 Asia Yokohama Regional', detail: 'チーム zer0shiki (19位)' },
+  ]},
+  { year: '2023', items: [
+    { type: 'education', title: '東京工業大学大学院 入学', detail: '理学院数学コース 博士前期課程' },
+    { type: 'education', title: '東京工業大学 卒業', detail: '理学院数学系' },
+  ]},
+  { year: '2022', items: [
+    { type: 'achievement', title: 'Google Code Jam Round 3', detail: '382位' },
+    { type: 'achievement', title: 'AtCoder 黄色到達', detail: '' },
+  ]},
+  { year: '2021', items: [
+    { type: 'achievement', title: 'Facebook Hacker Cup Round 2', detail: '2,059位' },
+  ]},
+  { year: '2020', items: [
+    { type: 'activity', title: 'traP アルゴリズム班班長 就任', detail: '~2023年' },
+  ]},
+  { year: '2019', items: [
+    { type: 'achievement', title: 'AtCoder 青色到達', detail: '' },
+    { type: 'education', title: '東京工業大学 入学', detail: '理学院' },
+  ]},
+  { year: '2018', items: [
+    { type: 'achievement', title: '第17回日本情報オリンピック本選 出場', detail: '' },
+  ]},
+  { year: '2017', items: [
+    { type: 'activity', title: 'AtCoder 初参加', detail: '' },
+  ]},
 ]
 
 const blogPosts = [
-  // 将来的にブログ記事を追加
+  // 近日公開予定
+]
+
+const hobbies = [
+  '競技プログラミング',
+  '競馬',
+  'ポケモン',
+  'マイクラ (GregTech New Horizons)',
+  'ボードゲーム',
+  'Duolingo',
 ]
 
 const contact = {
-  email: 'hello@example.com',
+  email: '0214sh7@gmail.com',
   socials: [
-    { name: 'GitHub', url: 'https://github.com', icon: 'github' },
-    { name: 'Twitter', url: 'https://twitter.com', icon: 'twitter' },
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
+    { name: 'GitHub', url: 'https://github.com/0214sh7', icon: 'github' },
+    { name: 'X', url: 'https://x.com/0214sh7', icon: 'twitter' },
+    { name: 'AtCoder', url: 'https://atcoder.jp/users/x0214sh7', icon: 'atcoder' },
   ],
+}
+
+const typeColors: Record<string, string> = {
+  work: 'bg-green-500',
+  education: 'bg-blue-500',
+  achievement: 'bg-yellow-500',
+  activity: 'bg-purple-500',
+}
+
+const typeLabels: Record<string, string> = {
+  work: '職歴',
+  education: '学歴',
+  achievement: '実績',
+  activity: '活動',
 }
 ---
 
@@ -121,11 +98,80 @@ const contact = {
       tagline={profile.tagline}
       description={profile.description}
     />
-    <About content={aboutContent} />
-    <Skills skills={skills} />
-    <Projects projects={projects} />
-    <Experience experiences={experiences} />
-    <Certifications certifications={certifications} />
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 px-4 bg-gray-100">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-4">Timeline</h2>
+        <div class="flex justify-center gap-4 mb-12 flex-wrap">
+          {Object.entries(typeLabels).map(([type, label]) => (
+            <div class="flex items-center gap-2">
+              <span class={`w-3 h-3 rounded-full ${typeColors[type]}`}></span>
+              <span class="text-sm text-gray-600">{label}</span>
+            </div>
+          ))}
+        </div>
+        <div class="relative">
+          <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+          <div class="space-y-8">
+            {timeline.map((yearGroup) => (
+              <div class="relative">
+                <div class="absolute left-0 w-16 text-right pr-4">
+                  <span class="text-lg font-bold text-gray-400">{yearGroup.year}</span>
+                </div>
+                <div class="ml-20 space-y-3">
+                  {yearGroup.items.map((item) => (
+                    <div class="flex items-start gap-3">
+                      <span class={`w-3 h-3 rounded-full ${typeColors[item.type]} mt-1.5 flex-shrink-0`}></span>
+                      <div>
+                        <h3 class="font-medium text-gray-900">{item.title}</h3>
+                        {item.detail && <p class="text-sm text-gray-500">{item.detail}</p>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">Skills</h2>
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <div class="grid md:grid-cols-4 gap-8">
+            {Object.entries(skills).map(([category, items]) => (
+              <div>
+                <h3 class="font-semibold text-gray-800 mb-3">{category}</h3>
+                <ul class="space-y-1 text-gray-600">
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobby Section -->
+    <section id="hobby" class="py-20 px-4 bg-gray-100">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">Hobby</h2>
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <ul class="flex flex-wrap gap-3 justify-center">
+            {hobbies.map((hobby) => (
+              <li class="px-4 py-2 bg-gray-100 rounded-full text-gray-700">{hobby}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <Blog posts={blogPosts} />
     <Contact email={contact.email} socials={contact.socials} />
   </main>

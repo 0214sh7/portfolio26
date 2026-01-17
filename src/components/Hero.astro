@@ -10,9 +10,11 @@ const { name, tagline, description } = Astro.props
 
 <section class="min-h-screen flex items-center justify-center pt-16 px-4">
   <div class="text-center max-w-3xl">
-    <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-4xl font-bold">
-      {name.charAt(0)}
-    </div>
+    <img
+      src="/avatar.jpg"
+      alt={name}
+      class="w-32 h-32 mx-auto mb-8 rounded-full object-cover"
+    />
     <h1 class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
       {name}
     </h1>
@@ -20,10 +22,10 @@ const { name, tagline, description } = Astro.props
     <p class="text-gray-500 mb-8">{description}</p>
     <div class="flex gap-4 justify-center">
       <a
-        href="#projects"
+        href="#timeline"
         class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
       >
-        View Projects
+        View Timeline
       </a>
       <a
         href="#contact"
