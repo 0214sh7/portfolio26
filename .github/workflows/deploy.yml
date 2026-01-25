@@ -51,15 +51,14 @@ jobs:
         # dist/ フォルダにビルド結果が出力される
 
       # ----------------------------------------
-      # Step 5: FTP でさくらサーバーにアップロード
+      # Step 5: lftp でさくらサーバーにアップロード
       # ----------------------------------------
-      - name: Deploy to Sakura via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}      # FTPサーバーのホスト名
-          username: ${{ secrets.FTP_USERNAME }}  # FTPユーザー名
-          password: ${{ secrets.FTP_PASSWORD }}  # FTPパスワード
-          local-dir: ./dist/                     # アップロード元（ビルド結果）
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}  # アップロード先ディレクトリ
-          protocol: ftps                         # FTPS（暗号化）を使用
-          port: 21                               # FTPポート
+      - name: Deploy to Sakura via lftp
+        run: |
+          lftp -e "
+            set ssl:verify-certificate no;
+            set ftp:ssl-protect-data true;
+            open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }};
+            mirror --reverse --delete --verbose ./dist/ ${{ secrets.FTP_SERVER_DIR }};
+            quit;
+          "
