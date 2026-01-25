@@ -61,4 +61,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}  # FTPパスワード
           local-dir: ./dist/                     # アップロード元（ビルド結果）
           server-dir: ${{ secrets.FTP_SERVER_DIR }}  # アップロード先ディレクトリ
-          # 例: /home/username/www/ など
+          protocol: ftps                         # FTPS（暗号化）を使用
+          port: 21                               # FTPポート
