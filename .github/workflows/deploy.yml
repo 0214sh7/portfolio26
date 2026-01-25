@@ -1,0 +1,64 @@
+# GitHub Actions ワークフロー定義
+# このファイルは GitHub が自動的に読み込み、指定した条件で実行します
+
+name: Deploy to Sakura Server  # GitHub上で表示されるワークフロー名
+
+# ============================================
+# トリガー設定: いつこのワークフローを実行するか
+# ============================================
+on:
+  push:
+    branches:
+      - main  # main ブランチに push されたときに実行
+  workflow_dispatch:  # GitHub 上から手動実行も可能にする
+
+# ============================================
+# ジョブ定義: 実際に実行する処理
+# ============================================
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest  # GitHub が提供する Ubuntu 環境で実行
+
+    steps:
+      # ----------------------------------------
+      # Step 1: リポジトリのコードを取得
+      # ----------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        # GitHub 上のコードを実行環境にダウンロード
+
+      # ----------------------------------------
+      # Step 2: Node.js 環境をセットアップ
+      # ----------------------------------------
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'  # Node.js 20 を使用
+          cache: 'npm'        # npm パッケージをキャッシュして高速化
+
+      # ----------------------------------------
+      # Step 3: 依存パッケージをインストール
+      # ----------------------------------------
+      - name: Install dependencies
+        run: npm ci
+        # npm ci は package-lock.json を厳密に使用（本番向け）
+
+      # ----------------------------------------
+      # Step 4: Astro サイトをビルド
+      # ----------------------------------------
+      - name: Build Astro site
+        run: npm run build
+        # dist/ フォルダにビルド結果が出力される
+
+      # ----------------------------------------
+      # Step 5: FTP でさくらサーバーにアップロード
+      # ----------------------------------------
+      - name: Deploy to Sakura via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}      # FTPサーバーのホスト名
+          username: ${{ secrets.FTP_USERNAME }}  # FTPユーザー名
+          password: ${{ secrets.FTP_PASSWORD }}  # FTPパスワード
+          local-dir: ./dist/                     # アップロード元（ビルド結果）
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}  # アップロード先ディレクトリ
+          # 例: /home/username/www/ など
