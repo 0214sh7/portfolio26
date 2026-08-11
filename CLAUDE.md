@@ -86,21 +86,10 @@ npm run preview  # ビルド結果のプレビュー
 
 ## デプロイ
 
-GitHub Actions により、`main` ブランチへの push で自動デプロイされる。
+Cloudflare Pages により、`main` ブランチへの push で自動デプロイされる。
 
 ### 仕組み
 1. `main` に push
-2. GitHub Actions が起動（`.github/workflows/deploy.yml`）
-3. Astro をビルド（`dist/` 生成）
-4. FTP でさくらのレンタルサーバーにアップロード
-
-### 必要な GitHub Secrets
-| Name | 説明 |
-|------|------|
-| `FTP_SERVER` | さくらのFTPサーバー名 |
-| `FTP_USERNAME` | FTPユーザー名 |
-| `FTP_PASSWORD` | FTPパスワード |
-| `FTP_SERVER_DIR` | アップロード先ディレクトリ |
-
-### 手動デプロイ
-GitHub リポジトリの Actions タブから手動実行も可能。
+2. Cloudflare Pages が検知
+3. `npm run build` でビルド（`dist/` 生成）
+4. 自動で `0214sh7.dev` にデプロイ
